@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160b19">
+<title>Для Марьям ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--pink:#ff4f9a;--glow:#ff8fbe;--cream:#fff0f6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#48203c 0,#241226 42%,#100914 100%);display:flex;align-items:center;justify-content:center;padding:22px 12px}
+.wrap{width:min(100%,520px);text-align:center;position:relative;z-index:2;padding:20px 0 12px}
+.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#e9a6c5;opacity:.85;margin-bottom:9px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,8vw,42px);margin:0 0 7px;color:#ffe4ef;text-shadow:0 0 22px #ff5ca866}
+.subtitle{font-size:14px;color:#d9b8cb;margin-bottom:18px}
+.heart-stage{position:relative;width:min(92vw,430px);height:min(92vw,430px);max-height:430px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+#words{position:absolute;inset:0}
+.word{position:absolute;transform:translate(-50%,-50%) scale(.75);font-size:clamp(10px,2.7vw,13px);font-weight:600;white-space:nowrap;color:#71435c;opacity:.12;transition:color .9s ease,opacity .9s ease,text-shadow .9s ease,transform .9s ease}
+.word.on{color:#fff0f7;opacity:1;text-shadow:0 0 6px #fff,0 0 13px #ff69a9,0 0 25px #ff2389;transform:translate(-50%,-50%) scale(1.05)}
+.center{position:relative;z-index:2;width:132px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse,#57213eaa,#29132755 70%,transparent);text-shadow:0 0 14px #ff6cae}
+.center strong{font-family:Georgia,serif;font-size:20px;font-weight:400;color:#fff0f7}.center span{font-size:24px;margin-top:3px;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.message{min-height:24px;font-family:Georgia,serif;font-size:16px;color:#ffd3e5;margin:8px 12px 17px;transition:opacity .3s}
+.progress{height:3px;width:min(68vw,270px);margin:0 auto 17px;background:#ffffff20;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff4b98,#ffd0e3);box-shadow:0 0 12px #ff5ca8;transition:width .5s}
+button{border:1px solid #ff9ac4aa;border-radius:30px;background:linear-gradient(135deg,#ff5b9e,#b83278);color:white;padding:13px 25px;font-size:15px;font-weight:650;box-shadow:0 7px 25px #d52d7840;cursor:pointer}button:active{transform:scale(.97)}
+.note{font-size:11px;color:#b992a8;margin-top:14px}
+.float{position:fixed;bottom:-30px;color:#ff8fbe;opacity:0;pointer-events:none;animation:rise linear forwards;z-index:1}@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-height:700px){.heart-stage{width:min(78vw,350px);height:min(78vw,350px)}.subtitle{margin-bottom:8px}.message{margin-bottom:10px}.note{margin-top:9px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">маленькое напоминание</div>
+  <h1>Для моей Марьям</h1>
+  <div class="subtitle">Смотри, как постепенно загораются мои слова…</div>
+  <section class="heart-stage" aria-label="Слова складываются в светящееся сердце">
+    <div id="words"></div>
+    <div class="center"><strong>Я люблю<br>тебя</strong><span>♥</span></div>
+  </section>
+  <div class="message" id="message">Ты делаешь мой мир теплее</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <button id="restart">Зажечь сердце снова ♥</button>
+  <div class="note">Каждое слово — о тебе</div>
+</main>
+<script>
+const wordsText=['люблю','нежность','улыбка','родная','счастье','красота','тепло','моя','Марьям','солнышко','любимая','забота','вдохновение','радость','дорогая','самая','особенная','чудо','обнимаю','целую','навсегда','моя любовь','доброта','свет','мечта','сердце','лучшая','прекрасная','сокровище','нежная','улыбайся','ты — моё','всё','♥'];
+const messages=['Ты делаешь мой мир теплее','Мне нравится каждая мелочь в тебе','С тобой даже обычный день особенный','Ты — моя самая любимая девочка','Я выбираю тебя. Снова и снова.','Марьям, ты очень дорога мне ❤️'];
+const holder=document.getElementById('words'),bar=document.getElementById('bar'),msg=document.getElementById('message');
+// Точки расположены по контуру сердца: сверху две дуги, затем сужение к нижнему кончику.
+const coords=[];
+for(let i=0;i<34;i++){
+ const t=(i/33)*Math.PI*2;
+ const x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ coords.push({x:50+x*2.35,y:49-y*2.35});
+}
+const els=wordsText.map((w,i)=>{const e=document.createElement('span');e.className='word';e.textContent=w;e.style.left=coords[i].x+'%';e.style.top=coords[i].y+'%';holder.appendChild(e);return e});
+let timer=null,index=0;
+function lightNext(){if(index>=els.length){clearInterval(timer);timer=null;msg.textContent='И всё это — для тебя, Марьям ❤️';return}els[index].classList.add('on');index++;bar.style.width=(index/els.length*100)+'%';if(index%6===0)msg.textContent=messages[Math.min(Math.floor(index/6),messages.length-1)];}
+function start(){if(timer)clearInterval(timer);index=0;els.forEach(e=>e.classList.remove('on'));bar.style.width='0';msg.textContent=messages[0];lightNext();timer=setInterval(lightNext,650)}
+document.getElementById('restart').addEventListener('click',start);start();
+function floatHeart(){const h=document.createElement('div');h.className='float';h.textContent=Math.random()>.35?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14000)}setInterval(floatHeart,650);
+if(window.Telegram&&window.Telegram.WebApp){const tg=window.Telegram.WebApp;tg.ready();tg.expand();}
+</script>
+</body>
+</html>
